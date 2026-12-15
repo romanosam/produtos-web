@@ -17,7 +17,7 @@ Painel web para gerenciar produtos, feito em **HTML, CSS e JavaScript puro**, se
 - Resumo do estoque: produtos cadastrados, itens em estoque e valor total.
 - Validação no formulário com as **mesmas regras e mensagens da API**, e erros devolvidos pela API exibidos junto de cada campo.
 - Preço aceita `12,50`, `12.50`, `1.234,56` e `R$ 12,50`.
-- **Conecta sozinho à API** (`http://localhost:8080` por padrão). Se não achar, entra no modo demonstração com produtos de exemplo salvos no `localStorage`.
+- **Conecta sozinho à API** quando roda na sua máquina (`http://localhost:8080` por padrão). Se não achar, entra no modo demonstração com produtos de exemplo salvos no `localStorage`. Publicado (GitHub Pages), abre direto no modo demonstração; a API pode ser ligada em *Configurar API*.
 - Endereço da API configurável pela própria tela.
 - Layout responsivo (a tabela vira uma lista de cartões no celular), tema claro e escuro automáticos, foco visível e rótulos para leitores de tela.
 

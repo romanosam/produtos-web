@@ -13,6 +13,13 @@
   const CHAVE_FORCAR_DEMO = 'produtos-web:forcar-demo';
   const URL_PADRAO = 'http://localhost:8080';
 
+  // Rodando na própria máquina, tenta a API local; publicado (GitHub Pages),
+  // abre direto no modo demonstração. Assim o visitante não vê um aviso de
+  // erro nem um pedido do navegador para acessar a rede local.
+  const RODANDO_LOCAL =
+    location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const DEMO_PADRAO = RODANDO_LOCAL ? '0' : '1';
+
   const $ = (id) => document.getElementById(id);
 
   const estado = {
@@ -80,7 +87,7 @@
     definirStatus('carregando', 'Conectando…');
     $('faixa-demo').hidden = true;
     const url = lerPref(CHAVE_URL, URL_PADRAO);
-    const forcarDemo = lerPref(CHAVE_FORCAR_DEMO, '0') === '1';
+    const forcarDemo = lerPref(CHAVE_FORCAR_DEMO, DEMO_PADRAO) === '1';
 
     if (!forcarDemo) {
       const api = criarRepositorioApi(url);
@@ -101,7 +108,7 @@
     definirStatus('demo', 'Modo demonstração');
     $('status-conexao').title = '';
     $('faixa-demo-texto').textContent = forcarDemo
-      ? 'Modo demonstração ativado: os produtos ficam salvos só neste navegador.'
+      ? 'Modo demonstração: os produtos ficam salvos só neste navegador. Para usar a API de Produtos, rode-a na sua máquina e abra "Configurar API".'
       : 'Não foi possível conectar à API em ' + url + '. Os produtos ficam salvos só neste navegador.';
     $('btn-reconectar').hidden = forcarDemo;
     $('faixa-demo').hidden = false;
@@ -285,7 +292,7 @@
     $('e-url').hidden = true;
     $('c-url').removeAttribute('aria-invalid');
     $('c-url').value = lerPref(CHAVE_URL, URL_PADRAO);
-    $('c-demo').checked = lerPref(CHAVE_FORCAR_DEMO, '0') === '1';
+    $('c-demo').checked = lerPref(CHAVE_FORCAR_DEMO, DEMO_PADRAO) === '1';
     $('dlg-config').showModal();
     $('c-url').focus();
   }
