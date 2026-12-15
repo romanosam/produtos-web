@@ -1,0 +1,14 @@
+{
+  "name": "produtos-web",
+  "version": "1.0.0",
+  "description": "Painel web de produtos que consome uma API REST em Spring Boot, com modo demonstração.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "api:simulada": "node servidor-simulado/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

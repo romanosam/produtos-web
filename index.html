@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos Web</title>
+  <meta name="description" content="Painel web para gerenciar produtos, conectado a uma API REST em Spring Boot, com modo demonstração que funciona sem servidor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <div class="marca">
+        <svg class="marca__icone" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>
+        </svg>
+        <h1 class="marca__nome">Produtos</h1>
+      </div>
+      <div class="topo__acoes">
+        <span id="status-conexao" class="status status--carregando" role="status">Conectando…</span>
+        <button id="btn-config" type="button" class="botao botao--secundario">Configurar API</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="faixa-demo" class="faixa-externa" hidden>
+    <div class="faixa">
+      <p id="faixa-demo-texto"></p>
+      <button id="btn-reconectar" type="button" class="botao botao--pequeno botao--secundario">Tentar conectar de novo</button>
+    </div>
+  </div>
+
+  <main id="conteudo" class="conteudo">
+    <section class="resumo" aria-label="Resumo do estoque">
+      <div class="resumo__item">
+        <span class="resumo__rotulo">Produtos cadastrados</span>
+        <strong id="resumo-produtos" class="resumo__valor">0</strong>
+      </div>
+      <div class="resumo__item">
+        <span class="resumo__rotulo">Itens em estoque</span>
+        <strong id="resumo-itens" class="resumo__valor">0</strong>
+      </div>
+      <div class="resumo__item">
+        <span class="resumo__rotulo">Valor em estoque</span>
+        <strong id="resumo-valor" class="resumo__valor">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="painel" aria-label="Lista de produtos">
+      <div class="barra">
+        <div class="busca">
+          <label for="busca" class="sr-only">Buscar produto pelo nome</label>
+          <input id="busca" type="search" placeholder="Buscar por nome" autocomplete="off">
+        </div>
+        <button id="btn-novo" type="button" class="botao botao--primario">Novo produto</button>
+      </div>
+
+      <div class="tabela-area">
+        <table id="tabela" class="tabela">
+          <caption class="sr-only">Produtos cadastrados</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-id">Código</th>
+              <th scope="col">Nome</th>
+              <th scope="col" class="col-num">Quantidade</th>
+              <th scope="col" class="col-num">Preço</th>
+              <th scope="col" class="col-acoes"><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="corpo"></tbody>
+        </table>
+        <p id="vazio" class="vazio" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto de portfólio em HTML, CSS e JavaScript puro. API: <a href="https://github.com/romanosam/Projeto-API-para-Java">Projeto-API-para-Java</a>.</p>
+  </footer>
+
+  <dialog id="dlg-produto" class="dialogo" aria-labelledby="dlg-produto-titulo">
+    <form id="form-produto" novalidate>
+      <h2 id="dlg-produto-titulo" class="dialogo__titulo">Novo produto</h2>
+
+      <div class="campo">
+        <label for="f-nome">Nome</label>
+        <input id="f-nome" name="nome" type="text" maxlength="120" autocomplete="off" aria-describedby="e-nome">
+        <p id="e-nome" class="erro" hidden></p>
+      </div>
+      <div class="campo-dupla">
+        <div class="campo">
+          <label for="f-quantidade">Quantidade</label>
+          <input id="f-quantidade" name="quantidade" type="number" min="0" step="1" inputmode="numeric" aria-describedby="e-quantidade">
+          <p id="e-quantidade" class="erro" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="f-preco">Preço (R$)</label>
+          <input id="f-preco" name="preco" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-describedby="e-preco">
+          <p id="e-preco" class="erro" hidden></p>
+        </div>
+      </div>
+      <p id="e-geral" class="erro erro--geral" role="alert" hidden></p>
+
+      <div class="dialogo__acoes">
+        <button id="f-cancelar" type="button" class="botao botao--secundario">Cancelar</button>
+        <button id="f-salvar" type="submit" class="botao botao--primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-excluir" class="dialogo" aria-labelledby="dlg-excluir-titulo">
+    <form id="form-excluir" method="dialog">
+      <h2 id="dlg-excluir-titulo" class="dialogo__titulo">Excluir produto?</h2>
+      <p id="dlg-excluir-texto" class="dialogo__texto"></p>
+      <div class="dialogo__acoes">
+        <button id="x-cancelar" type="button" class="botao botao--secundario">Cancelar</button>
+        <button id="x-confirmar" type="submit" class="botao botao--perigo">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-config" class="dialogo" aria-labelledby="dlg-config-titulo">
+    <form id="form-config" novalidate>
+      <h2 id="dlg-config-titulo" class="dialogo__titulo">Configurar API</h2>
+      <div class="campo">
+        <label for="c-url">Endereço da API</label>
+        <input id="c-url" type="url" placeholder="http://localhost:8080" autocomplete="off" aria-describedby="e-url">
+        <p id="e-url" class="erro" hidden></p>
+      </div>
+      <label class="opcao" for="c-demo">
+        <input id="c-demo" type="checkbox">
+        <span>Usar o modo demonstração (não chamar a API)</span>
+      </label>
+      <p class="dialogo__texto dialogo__texto--suave">No modo demonstração os produtos ficam salvos só neste navegador.</p>
+      <div class="dialogo__acoes">
+        <button id="c-cancelar" type="button" class="botao botao--secundario">Cancelar</button>
+        <button type="submit" class="botao botao--primario">Salvar e conectar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script src="js/nucleo.js"></script>
+  <script src="js/repositorios.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
