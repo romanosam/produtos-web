@@ -2,6 +2,8 @@
 
 Painel web para gerenciar produtos, feito em **HTML, CSS e JavaScript puro**, sem framework nem etapa de build. Ele consome a [API de Produtos em Spring Boot](https://github.com/romanosam/Projeto-API-para-Java) e tem um **modo demonstração** que funciona sozinho, guardando os dados no navegador. Assim a página pode ser publicada no GitHub Pages e continuar útil para quem visita, mesmo sem a API no ar.
 
+É um dos dois clientes da mesma API: o outro é o app desktop em Python [Gerenciador de Produtos](https://github.com/romanosam/Gerenciador-de-Produtos-GUI-DB-). A API documenta todas as rotas no Swagger, em `http://localhost:8080/swagger-ui.html`.
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
